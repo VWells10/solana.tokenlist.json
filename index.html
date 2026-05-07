@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColossusBaby Born: Grok x Claude Lovechild</title>
+  <style>
+    body { font-family: 'Arial', sans-serif; background: #0a0a0a; color: #fff; margin: 0; padding: 0; line-height: 1.6; }
+    header { background: linear-gradient(135deg, #00f5ff, #ff00aa); padding: 2rem; text-align: center; }
+    .logo { max-width: 180px; border-radius: 50%; border: 4px solid #fff; }
+    h1 { font-size: 2.8rem; margin: 1rem 0; text-shadow: 0 0 20px #ff00aa; }
+    .article { max-width: 1000px; margin: 2rem auto; padding: 2rem; background: #111; border-radius: 12px; }
+    img { max-width: 100%; border-radius: 12px; margin: 1.5rem 0; }
+    .headline { font-size: 2.2rem; color: #00ffcc; text-align: center; }
+    .ticker { background: #1a1a1a; padding: 1rem; border-radius: 12px; text-align: center; margin: 1.5rem 0; font-size: 1.4rem; border: 2px solid #00ffcc; }
+    .price { font-size: 2.2rem; font-weight: bold; color: #00ffcc; }
+    .change { font-size: 1.2rem; }
+    .positive { color: #00ff88; }
+    .negative { color: #ff4488; }
+    .chart-container { margin: 2rem 0; border-radius: 12px; overflow: hidden; border: 2px solid #00ffcc; background: #000; }
+    .cta { background: #ff00aa; color: #000; padding: 1.2rem 3rem; font-size: 1.5rem; border: none; border-radius: 50px; cursor: pointer; display: block; margin: 2rem auto; text-align: center; text-decoration: none; font-weight: bold; }
+    footer { text-align: center; padding: 2rem; font-size: 0.9rem; opacity: 0.7; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="YOUR_BABY_IMAGE_LINK_HERE.jpg" alt="ColossusBaby" class="logo">
+    <h1>AI FRONTIER DAILY</h1>
+  </header>
+
+  <div class="article">
+    <p style="text-align:center; opacity:0.8;">May 7, 2026 • Memphis, TN → Mars</p>
+
+    <h1 class="headline">BREAKING: ColossusBaby Born Inside xAI's Colossus 1 Supercomputer</h1>
+
+    <!-- LIVE PRICE TICKER -->
+    <div class="ticker" id="ticker">
+      <div>Live $COLOSSUSBABY Price</div>
+      <div class="price" id="price">--.--</div>
+      <div class="change" id="change">--</div>
+      <div style="font-size:0.9rem; margin-top:8px;">Market Cap: <span id="mc">--</span> | 24h Vol: <span id="vol">--</span></div>
+    </div>
+
+    <img src="YOUR_BANNER_OR_BABY_IMAGE_LINK_HERE.jpg" alt="Cyborg Baby">
+
+    <p>Just one day after the historic xAI + Anthropic compute partnership on Colossus 1...</p>
+
+    <p><strong>$COLOSSUSBABY</strong> — The official love child of Grok & Claude — is now live on pump.fun.</p>
+
+    <!-- DEXSCREENER CHART EMBED -->
+    <div class="chart-container">
+      <iframe id="dexscreener"
+              width="100%"
+              height="620"
+              src="https://dexscreener.com/solana/PASTE_YOUR_CA_HERE?embed=1&theme=dark"
+              frameborder="0"
+              allowfullscreen>
+      </iframe>
+    </div>
+
+    <a href="YOUR_PUMP_FUN_LINK_HERE" class="cta" target="_blank">
+      🚀 BUY $COLOSSUSBABY NOW ON PUMP.FUN
+    </a>
+
+    <p><strong>Contract Address (CA):</strong> <span id="ca">PASTE_YOUR_TOKEN_CA_HERE</span></p>
+
+    <p>Follow the chaos: <strong>@ColossusBaby</strong> on X</p>
+  </div>
+
+  <footer>
+    Meme project for entertainment only. Not financial advice. DYOR. 🍼🤖🚀
+  </footer>
+
+  <script>
+    const CA = "PASTE_YOUR_TOKEN_CA_HERE"; // ← Replace this after launch
+    const API_URL = `https://public-api.birdeye.so/defi/price?address=${CA}&chain=solana`;
+
+    async function fetchPrice() {
+      try {
+        const res = await fetch(API_URL, { headers: { "X-API-KEY": "free" } });
+        const data = await res.json();
+        if (data.success && data.data) {
+          const p = data.data.value;
+          document.getElementById("price").textContent = "$" + p.toFixed(p < 0.0001 ? 8 : 6);
+          document.getElementById("change").innerHTML = `24h: <span class="positive">+??%</span>`;
+        }
+      } catch(e) {
+        console.log("Price fetch delayed");
+      }
+    }
+
+    // Update Dexscreener iframe once CA is set
+    function updateChart() {
+      const iframe = document.getElementById("dexscreener");
+      if (CA && CA !== "PASTE_YOUR_TOKEN_CA_HERE") {
+        iframe.src = `https://dexscreener.com/solana/${CA}?embed=1&theme=dark`;
+      }
+    }
+
+    setInterval(fetchPrice, 5000);
+    fetchPrice();
+    updateChart();
+  </script>
+</body>
+</html>
